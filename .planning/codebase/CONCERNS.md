@@ -59,3 +59,46 @@
 ## Dependency Risks
 - **Tailwind v4** is relatively new (Jan 2025). Some arbitrary value syntax may have edge cases.
 - **React 19** — stable but newer patterns (e.g., `use` hook) not yet utilized.
+
+---
+
+## Post-Execution Notes (May 2026)
+
+### What Was Resolved
+- **Monolithic App.tsx (Concern #1):** Partially resolved. Components now live in `src/components/` (SlabImage, Lightbox, ContactModal, StoneCalculator, RecentProjects, Testimonials). `App.tsx` still imports and wires them — further splitting into `src/sections/` could help.
+- **No Real Contact Info (Concern #2):** Infrastructure built. `src/config/contact.ts` centralizes all contact data. Placeholder values used until business owner provides real details.
+- **CSS Textures (Concern #3):** `SlabImage` component supports both CSS texture fallback and real `<img>` source. Swapping to real photos requires only passing a `src` prop.
+- **No SEO Foundation (Concern #5):** Fully resolved. Meta tags, Open Graph, Twitter Cards, Schema.org JSON-LD, sitemap.xml, robots.txt, and GA4 tracking all implemented.
+- **No PWA Features (Concern #8):** Manifest.json added with theme colors matching the design system.
+
+### New Concerns Discovered During Execution
+- **Orchestrator workspace detection bug:** The Taskplane orchestrator failed to detect the git repository/workspace config, forcing manual sequential execution. Parallel agent execution was not possible.
+- **ESLint `react-hooks/set-state-in-effect` rule:** ContactModal initially triggered cascading render warnings. Fixed by moving state resets to a `setTimeout` inside the effect cleanup path.
+- **ESLint `react-refresh/only-export-components` rule:** Exporting `contactLinks` from `App.tsx` broke fast refresh. Fixed by extracting to `src/config/contact.ts`.
+- **Google Maps iframe styling:** Default Google Maps colors clash with the dark luxury theme. Applied `grayscale(1) invert(0.9)` CSS filter to match the charcoal aesthetic.
+- **Hero headline dual rendering:** The mobile/desktop split headline (natural sentence vs. 6-line stack) remains a maintenance burden. No clean refactor found during execution.
+
+### Residual Risks (Still Active)
+| # | Risk | Severity | Notes |
+|---|------|----------|-------|
+| 1 | No automated tests | 🟡 Medium | All 5 phases added zero tests. Manual QA only. |
+| 2 | No real slab photography | 🟡 Medium | CSS textures look premium but are not real product photos. |
+| 3 | No image optimization pipeline | 🟡 Medium | When real photos arrive, need WebP/AVIF + srcset + lazy loading verification. |
+| 4 | Placeholder contact details | 🟡 Medium | WhatsApp number, phone, address all placeholders. |
+| 5 | No form backend | 🟡 Medium | ContactModal submits to `console.log` only. Need real endpoint or email service. |
+| 6 | Font preloading not implemented | 🟢 Low | Could shave 100-200ms LCP. Deferred to future optimization. |
+| 7 | Calculator rates are estimates | 🟢 Low | Per-sqft rates are rough estimates. Real pricing needs business owner input. |
+| 8 | GA4 placeholder ID | 🟢 Low | `G-XXXXXXXXXX` must be replaced with real tracking ID. |
+| 9 | Google Search Console placeholder | 🟢 Low | Verification meta tag contains `YOUR_VERIFICATION_CODE`. |
+
+### Architecture Decisions Made
+- **Contact config extracted:** `src/config/contact.ts` is now the single source of truth for all contact URLs, WhatsApp deep links, and phone numbers.
+- **Event tracking utility:** `src/utils/trackEvent.ts` wraps `gtag()` with a safe fallback for environments where GA4 hasn't loaded.
+- **Component hierarchy:** Sections that don't need shared state remain in `App.tsx`. Interactive components with internal state moved to `src/components/`.
+- **WhatsApp message generation:** `getWhatsAppLink()` utility centralizes message encoding, ensuring consistent URL formatting across CTAs.
+
+### What Worked Well
+- **Tailwind v4 arbitrary values:** `bg-[#1B1B1D]/95`, `z-[200]`, `aspect-[4/3]` all compiled correctly.
+- **CSS custom property fallback:** `SlabImage` gracefully falls back to CSS textures when no `src` is provided — zero visual regression.
+- **Mobile-first breakpoints:** All new components (calculator, testimonials, projects) stacked cleanly at 390px without overflow.
+- **Design system consistency:** Gold (`#8A7D4B`) and rust (`#A45D3D`) used consistently across all 5 phases. No color drift.

@@ -11,6 +11,7 @@ import {
   Sparkles,
   Truck,
   X,
+  ExternalLink,
 } from 'lucide-react'
 import { SlabImage } from './components/SlabImage'
 import { Lightbox } from './components/Lightbox'
@@ -19,7 +20,7 @@ import { StoneCalculator } from './components/StoneCalculator'
 import { RecentProjects } from './components/RecentProjects'
 import { Testimonials } from './components/Testimonials'
 
-import { contactLinks, getWhatsAppLink } from './config/contact'
+import { contactLinks, getWhatsAppLink, businessAddress, businessDetails } from './config/contact'
 import { trackEvent } from './utils/trackEvent'
 
 const trustChips = [
@@ -588,11 +589,10 @@ function FinalCta({ onRequestCallback }: { onRequestCallback: () => void }) {
 
 function Footer() {
   const [copied, setCopied] = useState(false)
-  const address = 'Hyderabad, Telangana'
 
   const copyAddress = async () => {
     try {
-      await navigator.clipboard.writeText(address)
+      await navigator.clipboard.writeText(businessAddress.full)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
@@ -606,9 +606,9 @@ function Footer() {
         <div>
           <h2 className="text-2xl font-semibold">Mahaveer Stone Mart</h2>
           <p className="mt-3 max-w-md text-sm leading-6 text-white/60">
-            Hyderabad based granite, marble, and natural stone slabs for retail
-            buyers, contractors, builders, architects, and interior designers.
+            Ground floor, Pillar No 255, Attapur, Rajendernagar, Hyderabad – 500048, Telangana, India
           </p>
+          <p className="mt-2 text-xs text-white/40">GST: {businessDetails.gst}</p>
         </div>
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Quick links</h3>
@@ -626,7 +626,7 @@ function Footer() {
             <Truck aria-hidden="true" size={16} />
           </a>
           <div className="mt-4 flex items-center gap-2">
-            <p className="text-sm text-white/50">{address}</p>
+            <p className="text-sm text-white/50">{businessAddress.full}</p>
             <button
               type="button"
               onClick={copyAddress}
@@ -635,13 +635,41 @@ function Footer() {
               {copied ? 'Copied!' : 'Copy'}
             </button>
           </div>
+          <div className="mt-4 flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/mahaveer_group_hydrabad/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 py-2 text-xs text-white/50 transition-colors hover:text-[var(--gold)]"
+              aria-label="Instagram"
+            >
+              <ExternalLink size={14} />
+              Instagram
+            </a>
+            <a
+              href="https://www.indiamart.com/mahaveer-stone-mart/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 py-2 text-xs text-white/50 transition-colors hover:text-[var(--gold)]"
+            >
+              IndiaMART
+            </a>
+            <a
+              href="https://www.justdial.com/Hyderabad/Mahaveer-Stone-Mart-Attapur/040PXX40-XX40-181006021511-C9Y2_BZDET"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 py-2 text-xs text-white/50 transition-colors hover:text-[var(--gold)]"
+            >
+              JustDial
+            </a>
+          </div>
         </div>
         <div className="md:col-span-1">
           <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Showroom</h3>
           <div className="mt-4 border border-white/10">
             <iframe
               title="Mahaveer Stone Mart Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d243647.2517687157!2d78.26795865!3d17.41228165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99daeaebd2c7%3A0xae93b78392bafbc2!2sHyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.0!2d78.43!3d17.36!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb96a000000000%3A0x0!2sAttapur%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1700000000000"
               width="100%"
               height="200"
               style={{ border: 0, filter: 'grayscale(1) invert(0.9)' }}
