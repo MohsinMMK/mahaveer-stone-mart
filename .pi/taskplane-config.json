@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "taskRunner": {
+    "taskAreas": [
+      {
+        "name": "homepage-upgrade",
+        "path": "taskplane-tasks/msm-v11",
+        "prefix": "MSM",
+        "contextFile": "taskplane-tasks/msm-v11/CONTEXT.md"
+      }
+    ],
+    "referenceDocs": [
+      "DESIGN.md",
+      "DESIGN_DECISION.md",
+      "AGENTS.md",
+      ".planning/PROJECT.md",
+      ".planning/ROADMAP.md"
+    ],
+    "standards": [
+      "AGENTS.md",
+      "DESIGN.md"
+    ],
+    "testing": {
+      "commands": [
+        "npm run build",
+        "npm run lint"
+      ]
+    },
+    "selfDocTargets": [
+      ".planning/STATE.md"
+    ],
+    "protectedDocs": [
+      "DESIGN.md",
+      "DESIGN_DECISION.md"
+    ]
+  }
+}
