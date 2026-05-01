@@ -658,7 +658,7 @@ function Footer() {
           <div className="mt-4 border border-white/10">
             <iframe
               title="Mahaveer Stone Mart Location"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.0!2d78.43!3d17.36!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb96a000000000%3A0x0!2sAttapur%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1700000000000"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.0!2d78.4257015!3d17.3385632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb962c6944c541%3A0x3c82a2aa0fe48026!2sMahaveer%20Stone%20Mart!5e0!3m2!1sen!2sin!4v1700000000000"
               width="100%"
               height="200"
               style={{ border: 0, filter: 'grayscale(1) invert(0.9)' }}

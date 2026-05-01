@@ -126,8 +126,9 @@ export function StoneCalculator() {
             {/* Dimensions */}
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">Length (ft)</label>
+                <label htmlFor="length" className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">Length (ft)</label>
                 <input
+                  id="length"
                   type="number"
                   min="0"
                   value={length}
@@ -137,8 +138,9 @@ export function StoneCalculator() {
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">Width (ft)</label>
+                <label htmlFor="width" className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">Width (ft)</label>
                 <input
+                  id="width"
                   type="number"
                   min="0"
                   value={width}
@@ -151,8 +153,9 @@ export function StoneCalculator() {
 
             {/* Stone Select */}
             <div className="flex flex-col gap-2">
-              <label className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">Stone</label>
+              <label htmlFor="stone" className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55">Stone</label>
               <select
+                id="stone"
                 value={stone}
                 onChange={(e) => setStone(e.target.value)}
                 className="border border-white/20 bg-white/5 px-4 py-3 text-base text-white focus:border-[var(--gold)] focus:outline-none"
