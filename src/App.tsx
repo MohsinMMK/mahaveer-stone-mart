@@ -15,16 +15,9 @@ import {
 import { SlabImage } from './components/SlabImage'
 import { Lightbox } from './components/Lightbox'
 import { ContactModal } from './components/ContactModal'
+import { StoneCalculator } from './components/StoneCalculator'
 
-const contactLinks = {
-  whatsapp: 'https://wa.me/910000000000?text=Hi%20Mahaveer%20Stone%20Mart%2C%20I\'m%20interested%20in%20your%20stone%20collection.',
-  call: 'tel:+910000000000',
-  visit: '#visit-showroom-placeholder',
-}
-
-function getWhatsAppLink(message: string) {
-  return `https://wa.me/910000000000?text=${encodeURIComponent(message)}`
-}
+import { contactLinks, getWhatsAppLink } from './config/contact'
 
 const trustChips = [
   'Established 2017',
@@ -144,6 +137,7 @@ function App() {
       <Hero />
       <FeaturedSlabs onImageClick={openLightbox} />
       <Categories />
+      <StoneCalculator />
       <TrustSection />
       <ProcessSection />
       <ProjectUseSection onImageClick={openLightbox} />
