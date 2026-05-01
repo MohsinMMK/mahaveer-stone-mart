@@ -14,11 +14,16 @@ import {
 } from 'lucide-react'
 import { SlabImage } from './components/SlabImage'
 import { Lightbox } from './components/Lightbox'
+import { ContactModal } from './components/ContactModal'
 
 const contactLinks = {
-  whatsapp: '#whatsapp-placeholder',
+  whatsapp: 'https://wa.me/910000000000?text=Hi%20Mahaveer%20Stone%20Mart%2C%20I\'m%20interested%20in%20your%20stone%20collection.',
   call: 'tel:+910000000000',
   visit: '#visit-showroom-placeholder',
+}
+
+function getWhatsAppLink(message: string) {
+  return `https://wa.me/910000000000?text=${encodeURIComponent(message)}`
 }
 
 const trustChips = [
@@ -126,6 +131,7 @@ const whyUs = [
 function App() {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxContent, setLightboxContent] = useState({ src: '', alt: '', textureClass: '' })
+  const [contactModalOpen, setContactModalOpen] = useState(false)
 
   const openLightbox = (content: { src?: string; alt: string; textureClass?: string }) => {
     setLightboxContent({ src: content.src || '', alt: content.alt, textureClass: content.textureClass || '' })
@@ -142,7 +148,7 @@ function App() {
       <ProcessSection />
       <ProjectUseSection onImageClick={openLightbox} />
       <WhySection />
-      <FinalCta />
+      <FinalCta onRequestCallback={() => setContactModalOpen(true)} />
       <Footer />
       <Lightbox
         isOpen={lightboxOpen}
@@ -151,6 +157,7 @@ function App() {
         alt={lightboxContent.alt}
         textureClass={lightboxContent.textureClass}
       />
+      <ContactModal isOpen={contactModalOpen} onClose={() => setContactModalOpen(false)} />
     </main>
   )
 }
@@ -336,6 +343,14 @@ function Hero() {
 }
 
 function FeaturedSlabs({ onImageClick }: { onImageClick: (content: { alt: string; textureClass?: string }) => void }) {
+  const slabWhatsAppMessages: Record<string, string> = {
+    'Black Galaxy': 'Hi Mahaveer Stone Mart, I\'m interested in Black Galaxy availability.',
+    'Steel Grey': 'Hi Mahaveer Stone Mart, I\'m interested in Steel Grey availability.',
+    'River White': 'Hi Mahaveer Stone Mart, I\'m interested in River White availability.',
+    'Kashmir White': 'Hi Mahaveer Stone Mart, I\'m interested in Kashmir White availability.',
+    'Blue Pearl': 'Hi Mahaveer Stone Mart, I\'m interested in Blue Pearl availability.',
+    'Emerald Pearl': 'Hi Mahaveer Stone Mart, I\'m interested in Emerald Pearl availability.',
+  }
   return (
     <section id="slabs" className="section-shell bg-white">
       <SectionIntro
@@ -368,7 +383,10 @@ function FeaturedSlabs({ onImageClick }: { onImageClick: (content: { alt: string
                 <h3 className="text-2xl font-semibold tracking-[-0.02em]">{slab.name}</h3>
                 <p className="mt-2 max-w-[28ch] text-sm leading-6 text-black/60 sm:max-w-xl">{slab.bestUse}</p>
               </div>
-              <a className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-[var(--rust)]" href={contactLinks.whatsapp}>
+              <a
+                className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-[var(--rust)]"
+                href={getWhatsAppLink(slabWhatsAppMessages[slab.name] || 'Hi Mahaveer Stone Mart, I am interested in your stone collection.')}
+              >
                 Ask availability
                 <ArrowRight aria-hidden="true" size={16} />
               </a>
@@ -518,7 +536,7 @@ function WhySection() {
   )
 }
 
-function FinalCta() {
+function FinalCta({ onRequestCallback }: { onRequestCallback: () => void }) {
   return (
     <section id="contact" className="bg-[var(--charcoal)] px-5 py-20 text-white sm:px-8 lg:px-10">
       <div className="mx-auto max-w-7xl border border-white/10 p-7 sm:p-10 lg:p-14">
@@ -538,10 +556,10 @@ function FinalCta() {
               <Phone aria-hidden="true" size={17} />
               Call Now
             </a>
-            <a className="btn btn-ghost-dark" href={contactLinks.visit}>
+            <button type="button" className="btn btn-ghost-dark" onClick={onRequestCallback}>
               <MapPin aria-hidden="true" size={17} />
-              Visit Showroom
-            </a>
+              Request Callback
+            </button>
           </div>
         </div>
       </div>
@@ -550,9 +568,22 @@ function FinalCta() {
 }
 
 function Footer() {
+  const [copied, setCopied] = useState(false)
+  const address = 'Hyderabad, Telangana'
+
+  const copyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(address)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // fallback ignored
+    }
+  }
+
   return (
     <footer className="bg-[#111112] px-5 py-12 text-white sm:px-8 lg:px-10">
-      <div className="mx-auto grid max-w-7xl gap-10 border-t border-white/10 pt-10 md:grid-cols-[1fr_auto_auto]">
+      <div className="mx-auto grid max-w-7xl gap-10 border-t border-white/10 pt-10 md:grid-cols-[1fr_auto_auto_1fr]">
         <div>
           <h2 className="text-2xl font-semibold">Mahaveer Stone Mart</h2>
           <p className="mt-3 max-w-md text-sm leading-6 text-white/60">
@@ -575,7 +606,31 @@ function Footer() {
             Request quote
             <Truck aria-hidden="true" size={16} />
           </a>
-          <p className="mt-4 text-sm text-white/50">Hyderabad, Telangana</p>
+          <div className="mt-4 flex items-center gap-2">
+            <p className="text-sm text-white/50">{address}</p>
+            <button
+              type="button"
+              onClick={copyAddress}
+              className="text-xs text-[var(--gold)] transition-colors hover:text-white"
+            >
+              {copied ? 'Copied!' : 'Copy'}
+            </button>
+          </div>
+        </div>
+        <div className="md:col-span-1">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Showroom</h3>
+          <div className="mt-4 border border-white/10">
+            <iframe
+              title="Mahaveer Stone Mart Location"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d243647.2517687157!2d78.26795865!3d17.41228165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb99daeaebd2c7%3A0xae93b78392bafbc2!2sHyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+              width="100%"
+              height="200"
+              style={{ border: 0, filter: 'grayscale(1) invert(0.9)' }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
       </div>
     </footer>
