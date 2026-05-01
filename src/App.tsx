@@ -16,6 +16,8 @@ import { SlabImage } from './components/SlabImage'
 import { Lightbox } from './components/Lightbox'
 import { ContactModal } from './components/ContactModal'
 import { StoneCalculator } from './components/StoneCalculator'
+import { RecentProjects } from './components/RecentProjects'
+import { Testimonials } from './components/Testimonials'
 
 import { contactLinks, getWhatsAppLink } from './config/contact'
 
@@ -141,6 +143,8 @@ function App() {
       <TrustSection />
       <ProcessSection />
       <ProjectUseSection onImageClick={openLightbox} />
+      <RecentProjects />
+      <Testimonials />
       <WhySection />
       <FinalCta onRequestCallback={() => setContactModalOpen(true)} />
       <Footer />
