@@ -12,6 +12,8 @@ import {
   Truck,
   X,
 } from 'lucide-react'
+import { SlabImage } from './components/SlabImage'
+import { Lightbox } from './components/Lightbox'
 
 const contactLinks = {
   whatsapp: '#whatsapp-placeholder',
@@ -122,18 +124,33 @@ const whyUs = [
 ]
 
 function App() {
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [lightboxContent, setLightboxContent] = useState({ src: '', alt: '', textureClass: '' })
+
+  const openLightbox = (content: { src?: string; alt: string; textureClass?: string }) => {
+    setLightboxContent({ src: content.src || '', alt: content.alt, textureClass: content.textureClass || '' })
+    setLightboxOpen(true)
+  }
+
   return (
     <main className="min-h-screen bg-[var(--stone-bg)] text-[var(--charcoal)]">
       <Header />
       <Hero />
-      <FeaturedSlabs />
+      <FeaturedSlabs onImageClick={openLightbox} />
       <Categories />
       <TrustSection />
       <ProcessSection />
-      <ProjectUseSection />
+      <ProjectUseSection onImageClick={openLightbox} />
       <WhySection />
       <FinalCta />
       <Footer />
+      <Lightbox
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        src={lightboxContent.src}
+        alt={lightboxContent.alt}
+        textureClass={lightboxContent.textureClass}
+      />
     </main>
   )
 }
@@ -289,8 +306,15 @@ function Hero() {
         </div>
 
         <div className="hero-visual relative min-w-0">
-          <div className="showroom-slab slab-black-galaxy min-h-[260px] border border-white/10 p-5 shadow-2xl shadow-black/45 sm:min-h-[420px] lg:min-h-[560px]">
-            <div className="flex h-full flex-col justify-between border border-white/12 p-6">
+          <div className="showroom-slab min-h-[260px] border border-white/10 p-5 shadow-2xl shadow-black/45 sm:min-h-[420px] lg:min-h-[560px]">
+            <SlabImage
+              alt="Black Galaxy granite slab"
+              aspectRatio="4/3"
+              className="absolute inset-0 h-full w-full"
+              lazy={false}
+              textureClass="slab-black-galaxy"
+            />
+            <div className="relative z-10 flex h-full flex-col justify-between border border-white/12 p-6">
               <div className="flex items-center justify-between text-xs uppercase tracking-[0.24em] text-white/65">
                 <span>Polished Granite</span>
                 <span>01 / Gallery</span>
@@ -311,7 +335,7 @@ function Hero() {
   )
 }
 
-function FeaturedSlabs() {
+function FeaturedSlabs({ onImageClick }: { onImageClick: (content: { alt: string; textureClass?: string }) => void }) {
   return (
     <section id="slabs" className="section-shell bg-white">
       <SectionIntro
@@ -325,8 +349,17 @@ function FeaturedSlabs() {
             key={slab.name}
             className={`group overflow-hidden border border-black/10 bg-[var(--stone-bg)] ${index === 0 ? 'lg:col-span-2' : ''}`}
           >
-            <div className={`slab-card ${slab.texture} ${index === 0 ? 'min-h-[420px]' : 'min-h-[300px]'}`}>
-              <span className="border border-white/20 bg-black/35 px-3 py-2 text-xs uppercase tracking-[0.22em] text-white/80 backdrop-blur">
+            <div
+              className="relative cursor-pointer"
+              onClick={() => onImageClick({ alt: `${slab.name} slab`, textureClass: slab.texture })}
+            >
+              <SlabImage
+                alt={`${slab.name} slab`}
+                aspectRatio={index === 0 ? '3/2' : '4/3'}
+                className={index === 0 ? 'min-h-[300px] sm:min-h-[420px]' : 'min-h-[220px] sm:min-h-[300px]'}
+                textureClass={slab.texture}
+              />
+              <span className="absolute left-4 top-4 border border-white/20 bg-black/35 px-3 py-2 text-xs uppercase tracking-[0.22em] text-white/80 backdrop-blur">
                 {slab.category}
               </span>
             </div>
@@ -424,7 +457,8 @@ function ProcessSection() {
   )
 }
 
-function ProjectUseSection() {
+function ProjectUseSection({ onImageClick }: { onImageClick: (content: { alt: string; textureClass?: string }) => void }) {
+  const textureClasses = ['texture-1', 'texture-2', 'texture-3']
   return (
     <section id="projects" className="section-shell">
       <SectionIntro
@@ -434,9 +468,19 @@ function ProjectUseSection() {
       />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {projectUses.map((use, index) => (
-          <article key={use} className="project-card">
-            <div className={`project-texture texture-${(index % 3) + 1}`} />
-            <div className="relative z-10 p-6">
+          <article
+            key={use}
+            className="project-card cursor-pointer"
+            onClick={() => onImageClick({ alt: `${use} project`, textureClass: textureClasses[index % 3] })}
+          >
+            <SlabImage
+              alt={`${use} project`}
+              aspectRatio="4/3"
+              className="absolute inset-0"
+              textureClass={textureClasses[index % 3]}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/78 to-black/18" />
+            <div className="relative z-10 flex h-full flex-col justify-end p-6">
               <h3 className="text-xl font-semibold text-white">{use}</h3>
               <p className="mt-3 text-sm leading-6 text-white/68">
                 Select material by traffic, maintenance, tone, and finish.

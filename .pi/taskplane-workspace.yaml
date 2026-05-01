@@ -1,0 +1,9 @@
+version: "1.0"
+name: "mahaveer-stone-mart"
+repo:
+  path: "."
+  default_branch: "master"
+task_areas:
+  - name: "homepage-upgrade"
+    path: "taskplane-tasks/msm-v11"
+    prefix: "MSM"
