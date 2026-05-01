@@ -81,15 +81,21 @@
 ### Residual Risks (Still Active)
 | # | Risk | Severity | Notes |
 |---|------|----------|-------|
-| 1 | No automated tests | 🟡 Medium | All 5 phases added zero tests. Manual QA only. |
-| 2 | No real slab photography | 🟡 Medium | CSS textures look premium but are not real product photos. |
-| 3 | No image optimization pipeline | 🟡 Medium | When real photos arrive, need WebP/AVIF + srcset + lazy loading verification. |
-| 4 | Placeholder contact details | 🟡 Medium | WhatsApp number, phone, address all placeholders. |
+| 1 | **No real phone/WhatsApp number** | 🔴 High | All CTAs use `+910000000000`. IndiaMART/JustDial gate the real number. Site cannot convert customers until this is fixed. |
+| 2 | No automated tests | 🟡 Medium | All 5 phases added zero tests. Manual QA only. |
+| 3 | External image dependency | 🟡 Medium | 3 IndiaMART product images are hot-linked (`5.imimg.com`). If they expire or block hotlinking, slabs will fall back to CSS textures. Need to download and self-host. |
+| 4 | No image optimization pipeline | 🟡 Medium | IndiaMART images are ~1000x1000 JPEGs, not WebP/AVIF. No srcset for responsive sizing. |
 | 5 | No form backend | 🟡 Medium | ContactModal submits to `console.log` only. Need real endpoint or email service. |
 | 6 | Font preloading not implemented | 🟢 Low | Could shave 100-200ms LCP. Deferred to future optimization. |
-| 7 | Calculator rates are estimates | 🟢 Low | Per-sqft rates are rough estimates. Real pricing needs business owner input. |
-| 8 | GA4 placeholder ID | 🟢 Low | `G-XXXXXXXXXX` must be replaced with real tracking ID. |
-| 9 | Google Search Console placeholder | 🟢 Low | Verification meta tag contains `YOUR_VERIFICATION_CODE`. |
+| 7 | GA4 placeholder ID | 🟢 Low | `G-XXXXXXXXXX` must be replaced with real tracking ID. |
+| 8 | Google Search Console placeholder | 🟢 Low | Verification meta tag contains `YOUR_VERIFICATION_CODE`. |
+
+### What Was Resolved in Latest Update (May 2026)
+- **Real business data integrated:** Address (Pillar No 255, Attapur), GST (36CQWPK9792H1ZQ), turnover (₹1.5–5 Cr), employee count (up to 10), legal status (proprietorship), IndiaMART member since April 2015.
+- **Real product inventory:** 5 verified products from IndiaMART with actual prices — Classic White Granite ₹200/sq ft (15mm), Far East Granite ₹180/sq ft (20mm), Ivory White Granite ₹125/sq ft (18mm), Asian Top Granite ₹120/sq ft (14–18mm), Mahogany Antique Marble ₹105/sq ft (17mm).
+- **Real product images:** 3 IndiaMART product photos now live in hero, featured slabs, and recent projects. CSS texture fallback for 2 products without direct images.
+- **Updated copy throughout:** Hero, FeaturedSlabs, RecentProjects, WhySection, TrustPillars all reference real products, real prices, and real business credentials.
+- **Removed IndiaMART/JustDial external links from footer:** Only Instagram social link remains.
 
 ### Architecture Decisions Made
 - **Contact config extracted:** `src/config/contact.ts` is now the single source of truth for all contact URLs, WhatsApp deep links, and phone numbers.
