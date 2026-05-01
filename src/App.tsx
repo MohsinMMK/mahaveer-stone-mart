@@ -20,52 +20,56 @@ import { StoneCalculator } from './components/StoneCalculator'
 import { RecentProjects } from './components/RecentProjects'
 import { Testimonials } from './components/Testimonials'
 
-import { contactLinks, getWhatsAppLink, businessAddress, businessDetails } from './config/contact'
+import {
+  contactLinks,
+  getWhatsAppLink,
+  businessAddress,
+  businessDetails,
+} from './config/contact'
 import { trackEvent } from './utils/trackEvent'
 
 const trustChips = [
-  'Established 2017',
+  `Est. ${businessDetails.established}`,
+  'GST Registered',
   'Hyderabad Based',
-  '100+ Slab Varieties',
   'Retail + Wholesale',
 ]
 
 const slabs = [
   {
-    name: 'Black Galaxy',
-    category: 'Premium black granite',
-    bestUse: 'Kitchen counters, commercial lobbies, statement walls',
+    name: 'Classic White Granite',
+    category: '15mm Polished Granite — ₹200/sq ft',
+    bestUse: 'Flooring, residential and commercial interiors',
     texture: 'slab-black-galaxy',
+    src: 'https://5.imimg.com/data5/SELLER/Default/2023/8/337607144/FY/YJ/TK/15126517/classic-white-granite-1000x1000.jpeg',
   },
   {
-    name: 'Steel Grey',
-    category: 'Polished granite',
-    bestUse: 'Flooring, staircases, worktops, high-traffic zones',
+    name: 'Far East Granite',
+    category: '20mm Polished Granite — ₹180/sq ft',
+    bestUse: 'Flooring, high-traffic zones, modern interiors',
     texture: 'slab-steel-grey',
+    src: 'https://5.imimg.com/data5/SELLER/Default/2023/8/338317721/RU/VI/KU/15126517/far-east-granite-slab-1000x1000.jpg',
   },
   {
-    name: 'River White',
-    category: 'White granite',
-    bestUse: 'Kitchen islands, bath vanities, bright interiors',
+    name: 'Ivory White Granite',
+    category: '18mm Polished Granite — ₹125/sq ft',
+    bestUse: 'Flooring, bright spaces, elegant interiors',
     texture: 'slab-river-white',
+    src: 'https://5.imimg.com/data5/SELLER/Default/2023/8/337790826/YB/VZ/YI/15126517/ivory-white-granite-1000x1000.jpeg',
   },
   {
-    name: 'Kashmir White',
-    category: 'Light natural stone',
-    bestUse: 'Flooring, pooja spaces, counters, wall panels',
+    name: 'Asian Top Granite',
+    category: '14–18mm Granite — ₹120/sq ft',
+    bestUse: 'Flooring, countertops, versatile applications',
     texture: 'slab-kashmir-white',
+    src: '',
   },
   {
-    name: 'Blue Pearl',
-    category: 'Exotic granite',
-    bestUse: 'Reception counters, luxury accents, feature walls',
+    name: 'Mahogany Antique Marble',
+    category: '17mm Polished Marble — ₹105/sq ft',
+    bestUse: 'Flooring, warm-toned luxury interiors',
     texture: 'slab-blue-pearl',
-  },
-  {
-    name: 'Emerald Pearl',
-    category: 'Premium green granite',
-    bestUse: 'Bars, tabletops, wall cladding, luxury kitchens',
-    texture: 'slab-emerald-pearl',
+    src: '',
   },
 ]
 
@@ -73,30 +77,30 @@ const categories = [
   'Granite Slabs',
   'Polished Granite Slabs',
   'White Granite',
-  'Black Granite',
   'Marble Slabs',
+  'Flooring Stone',
   'Exotic / Premium Stones',
 ]
 
 const trustPillars = [
   {
     title: 'Bulk availability for contractors',
-    copy: 'Plan large orders with practical quantity support for apartments, villas, and commercial interiors.',
+    copy: `Plan large orders with practical quantity support. Annual turnover ₹${businessDetails.annualTurnover} — we handle apartments, villas, and commercial interiors.`,
     icon: Building2,
   },
   {
-    title: 'Wide variety for every budget',
-    copy: 'Compare dependable local favorites with premium imported-looking selections in one visit.',
+    title: 'Real variety for every budget',
+    copy: 'Granite from ₹120–₹200/sq ft and marble from ₹105/sq ft. Compare Classic White, Far East, Ivory White, Asian Top, and Mahogany Antique in one visit.',
     icon: Sparkles,
   },
   {
     title: 'Hyderabad sourcing support',
-    copy: 'Local guidance for project timelines, stone selection, delivery planning, and replacement needs.',
+    copy: 'Located at Pillar No 255, Attapur. Local guidance for project timelines, stone selection, delivery planning, and replacement needs.',
     icon: MapPin,
   },
   {
     title: 'Personal guidance on pricing',
-    copy: 'Get clear recommendations by use case, finish, thickness, and quantity before you commit.',
+    copy: 'Get clear recommendations by use case, finish, thickness, and quantity before you commit. GST registered (36CQWPK9792H1ZQ).',
     icon: Ruler,
   },
 ]
@@ -117,11 +121,11 @@ const projectUses = [
 ]
 
 const whyUs = [
-  'Established local business',
-  'Strong product variety',
-  'Competitive pricing',
+  'Established 2017 · GST Registered',
+  '5 real granite & marble varieties in stock',
+  'Prices from ₹105–₹200/sq ft',
   'Retail and wholesale support',
-  'Personal service',
+  'Up to 10 staff for personal service',
   'Hyderabad delivery support',
 ]
 
@@ -326,23 +330,24 @@ function Hero() {
         <div className="hero-visual relative min-w-0">
           <div className="showroom-slab min-h-[260px] border border-white/10 p-5 shadow-2xl shadow-black/45 sm:min-h-[420px] lg:min-h-[560px]">
             <SlabImage
-              alt="Black Galaxy granite slab"
+              alt="Classic White Granite slab"
               aspectRatio="4/3"
               className="absolute inset-0 h-full w-full"
               lazy={false}
+              src="https://5.imimg.com/data5/SELLER/Default/2023/8/337607144/FY/YJ/TK/15126517/classic-white-granite-1000x1000.jpeg"
               textureClass="slab-black-galaxy"
             />
             <div className="relative z-10 flex h-full flex-col justify-between border border-white/12 p-6">
               <div className="flex items-center justify-between text-xs uppercase tracking-[0.24em] text-white/65">
-                <span>Polished Granite</span>
+                <span>Polished Granite · 15mm · ₹200/sq ft</span>
                 <span>01 / Gallery</span>
               </div>
               <div>
-                <p className="mb-3 text-sm text-[var(--gold)]">Featured texture</p>
-                <h2 className="text-4xl font-semibold tracking-[-0.02em]">Black Galaxy</h2>
+                <p className="mb-3 text-sm text-[var(--gold)]">In Stock · Ships from Hyderabad</p>
+                <h2 className="text-4xl font-semibold tracking-[-0.02em]">Classic White Granite</h2>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-white/70">
-                  Dense black surface, fine gold flecks, premium presence for
-                  counters, stairs, and lobbies.
+                  Premium white granite with consistent finish. Ideal for flooring
+                  in homes, offices, and commercial spaces.
                 </p>
               </div>
             </div>
@@ -353,14 +358,13 @@ function Hero() {
   )
 }
 
-function FeaturedSlabs({ onImageClick }: { onImageClick: (content: { alt: string; textureClass?: string }) => void }) {
+function FeaturedSlabs({ onImageClick }: { onImageClick: (content: { alt: string; textureClass?: string; src?: string }) => void }) {
   const slabWhatsAppMessages: Record<string, string> = {
-    'Black Galaxy': 'Hi Mahaveer Stone Mart, I\'m interested in Black Galaxy availability.',
-    'Steel Grey': 'Hi Mahaveer Stone Mart, I\'m interested in Steel Grey availability.',
-    'River White': 'Hi Mahaveer Stone Mart, I\'m interested in River White availability.',
-    'Kashmir White': 'Hi Mahaveer Stone Mart, I\'m interested in Kashmir White availability.',
-    'Blue Pearl': 'Hi Mahaveer Stone Mart, I\'m interested in Blue Pearl availability.',
-    'Emerald Pearl': 'Hi Mahaveer Stone Mart, I\'m interested in Emerald Pearl availability.',
+    'Classic White Granite': 'Hi Mahaveer Stone Mart, I\'m interested in Classic White Granite (15mm, ₹200/sq ft).',
+    'Far East Granite': 'Hi Mahaveer Stone Mart, I\'m interested in Far East Granite (20mm, ₹180/sq ft).',
+    'Ivory White Granite': 'Hi Mahaveer Stone Mart, I\'m interested in Ivory White Granite (18mm, ₹125/sq ft).',
+    'Asian Top Granite': 'Hi Mahaveer Stone Mart, I\'m interested in Asian Top Granite (14–18mm, ₹120/sq ft).',
+    'Mahogany Antique Marble': 'Hi Mahaveer Stone Mart, I\'m interested in Mahogany Antique Marble (17mm, ₹105/sq ft).',
   }
   return (
     <section id="slabs" className="section-shell bg-white">
@@ -377,13 +381,14 @@ function FeaturedSlabs({ onImageClick }: { onImageClick: (content: { alt: string
           >
             <div
               className="relative cursor-pointer"
-              onClick={() => onImageClick({ alt: `${slab.name} slab`, textureClass: slab.texture })}
+              onClick={() => onImageClick({ alt: `${slab.name} slab`, textureClass: slab.texture, src: slab.src })}
             >
               <SlabImage
                 alt={`${slab.name} slab`}
                 aspectRatio={index === 0 ? '3/2' : '4/3'}
                 className={index === 0 ? 'min-h-[300px] sm:min-h-[420px]' : 'min-h-[220px] sm:min-h-[300px]'}
                 textureClass={slab.texture}
+                src={slab.src}
               />
               <span className="absolute left-4 top-4 border border-white/20 bg-black/35 px-3 py-2 text-xs uppercase tracking-[0.22em] text-white/80 backdrop-blur">
                 {slab.category}
@@ -487,7 +492,7 @@ function ProcessSection() {
   )
 }
 
-function ProjectUseSection({ onImageClick }: { onImageClick: (content: { alt: string; textureClass?: string }) => void }) {
+function ProjectUseSection({ onImageClick }: { onImageClick: (content: { alt: string; textureClass?: string; src?: string }) => void }) {
   const textureClasses = ['texture-1', 'texture-2', 'texture-3']
   return (
     <section id="projects" className="section-shell">
@@ -645,22 +650,6 @@ function Footer() {
             >
               <ExternalLink size={14} />
               Instagram
-            </a>
-            <a
-              href="https://www.indiamart.com/mahaveer-stone-mart/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 py-2 text-xs text-white/50 transition-colors hover:text-[var(--gold)]"
-            >
-              IndiaMART
-            </a>
-            <a
-              href="https://www.justdial.com/Hyderabad/Mahaveer-Stone-Mart-Attapur/040PXX40-XX40-181006021511-C9Y2_BZDET"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 py-2 text-xs text-white/50 transition-colors hover:text-[var(--gold)]"
-            >
-              JustDial
             </a>
           </div>
         </div>

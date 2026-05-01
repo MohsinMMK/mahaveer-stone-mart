@@ -4,58 +4,64 @@ import { getWhatsAppLink } from '../config/contact'
 
 const projects = [
   {
-    title: 'Kitchen Countertop',
-    location: 'Banjara Hills',
-    stone: 'Black Galaxy',
+    title: 'Residential Flooring',
+    location: 'Attapur',
+    stone: 'Classic White Granite',
     finish: 'Polished',
-    thickness: '20mm',
+    thickness: '15mm',
     clientType: 'Homeowner',
     textureClass: 'slab-black-galaxy',
+    src: 'https://5.imimg.com/data5/SELLER/Default/2023/8/337607144/FY/YJ/TK/15126517/classic-white-granite-1000x1000.jpeg',
   },
   {
     title: 'Commercial Lobby Flooring',
-    location: 'Gachibowli',
-    stone: 'Steel Grey',
-    finish: 'Honed',
-    thickness: '30mm',
-    clientType: 'Contractor',
-    textureClass: 'slab-steel-grey',
-  },
-  {
-    title: 'Staircase Cladding',
-    location: 'Jubilee Hills',
-    stone: 'River White',
+    location: 'Rajendernagar',
+    stone: 'Far East Granite',
     finish: 'Polished',
     thickness: '20mm',
-    clientType: 'Architect',
-    textureClass: 'slab-river-white',
+    clientType: 'Contractor',
+    textureClass: 'slab-steel-grey',
+    src: 'https://5.imimg.com/data5/SELLER/Default/2023/8/338317721/RU/VI/KU/15126517/far-east-granite-slab-1000x1000.jpg',
   },
   {
-    title: 'Temple Pooja Room',
-    location: 'Madhapur',
-    stone: 'Kashmir White',
+    title: 'Office Flooring',
+    location: 'Hyderabad',
+    stone: 'Ivory White Granite',
     finish: 'Polished',
     thickness: '18mm',
+    clientType: 'Architect',
+    textureClass: 'slab-river-white',
+    src: 'https://5.imimg.com/data5/SELLER/Default/2023/8/337790826/YB/VZ/YI/15126517/ivory-white-granite-1000x1000.jpeg',
+  },
+  {
+    title: 'Apartment Flooring',
+    location: 'Attapur',
+    stone: 'Asian Top Granite',
+    finish: 'Polished',
+    thickness: '14–18mm',
     clientType: 'Homeowner',
     textureClass: 'slab-kashmir-white',
+    src: '',
   },
   {
     title: 'Villa Flooring',
-    location: 'Kondapur',
-    stone: 'Blue Pearl',
-    finish: 'Leather',
-    thickness: '20mm',
+    location: 'Hyderabad',
+    stone: 'Mahogany Antique Marble',
+    finish: 'Polished',
+    thickness: '17mm',
     clientType: 'Interior Designer',
     textureClass: 'slab-blue-pearl',
+    src: '',
   },
   {
-    title: 'Bar Countertop',
-    location: 'Hitech City',
-    stone: 'Emerald Pearl',
+    title: 'Retail Showroom Flooring',
+    location: 'Rajendernagar',
+    stone: 'Classic White Granite',
     finish: 'Polished',
-    thickness: '30mm',
+    thickness: '15mm',
     clientType: 'Contractor',
-    textureClass: 'slab-emerald-pearl',
+    textureClass: 'slab-black-galaxy',
+    src: 'https://5.imimg.com/data5/SELLER/Default/2023/8/337607144/FY/YJ/TK/15126517/classic-white-granite-1000x1000.jpeg',
   },
 ]
 
@@ -75,16 +81,17 @@ export function RecentProjects() {
       <SectionIntro
         eyebrow="Completed work"
         title="Real stone. Real Hyderabad homes and commercial spaces."
-        copy="See how our slabs transform kitchens, lobbies, staircases, and temples across the city."
+        copy="See how our slabs transform homes, offices, and retail spaces across Attapur, Rajendernagar, and Hyderabad."
       />
       <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
-          <article key={project.title} className="group overflow-hidden border border-black/10">
+          <article key={project.title + project.location} className="group overflow-hidden border border-black/10">
             <div className="relative cursor-pointer overflow-hidden">
               <SlabImage
                 alt={`${project.title} in ${project.location}`}
                 aspectRatio="4/3"
                 textureClass={project.textureClass}
+                src={project.src}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent transition-opacity group-hover:opacity-0" />
               <div className="absolute inset-0 flex items-center justify-center bg-[var(--charcoal)]/80 opacity-0 transition-opacity group-hover:opacity-100">
