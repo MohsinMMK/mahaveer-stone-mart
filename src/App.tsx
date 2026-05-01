@@ -20,6 +20,7 @@ import { RecentProjects } from './components/RecentProjects'
 import { Testimonials } from './components/Testimonials'
 
 import { contactLinks, getWhatsAppLink } from './config/contact'
+import { trackEvent } from './utils/trackEvent'
 
 const trustChips = [
   'Established 2017',
@@ -212,7 +213,11 @@ function Header() {
           </div>
 
           <div className="flex items-center gap-2">
-            <a className="btn btn-gold header-cta" href={contactLinks.whatsapp}>
+            <a
+              className="btn btn-gold header-cta"
+              href={contactLinks.whatsapp}
+              onClick={() => trackEvent('whatsapp_click', { location: 'header' })}
+            >
               <MessageCircle aria-hidden="true" size={17} />
               <span className="hidden sm:inline">Get Quote on WhatsApp</span>
               <span className="sm:hidden">Quote</span>
@@ -221,7 +226,10 @@ function Header() {
             <button
               type="button"
               className="inline-flex size-12 items-center justify-center rounded-sm text-white transition-colors hover:bg-white/10 lg:hidden"
-              onClick={() => setIsOpen((o) => !o)}
+              onClick={() => {
+                setIsOpen((o) => !o)
+                if (!isOpen) trackEvent('menu_open')
+              }}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -289,11 +297,15 @@ function Hero() {
             <span className="block sm:inline">across Hyderabad.</span>
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a className="btn btn-rust" href="#slabs">
+            <a className="btn btn-rust" href="#slabs" onClick={() => trackEvent('view_collection')}>
               View Slab Collection
               <ArrowRight aria-hidden="true" size={18} />
             </a>
-            <a className="btn btn-ghost-dark" href={contactLinks.whatsapp}>
+            <a
+              className="btn btn-ghost-dark"
+              href={contactLinks.whatsapp}
+              onClick={() => trackEvent('bulk_quote')}
+            >
               Request Bulk Quote
               <ArrowRight aria-hidden="true" size={18} />
             </a>
@@ -384,6 +396,7 @@ function FeaturedSlabs({ onImageClick }: { onImageClick: (content: { alt: string
               <a
                 className="inline-flex items-center gap-2 py-2 text-sm font-semibold text-[var(--rust)]"
                 href={getWhatsAppLink(slabWhatsAppMessages[slab.name] || 'Hi Mahaveer Stone Mart, I am interested in your stone collection.')}
+                onClick={() => trackEvent('ask_availability', { stone: slab.name })}
               >
                 Ask availability
                 <ArrowRight aria-hidden="true" size={16} />
@@ -546,11 +559,19 @@ function FinalCta({ onRequestCallback }: { onRequestCallback: () => void }) {
             </h2>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a className="btn btn-gold" href={contactLinks.whatsapp}>
+            <a
+              className="btn btn-gold"
+              href={contactLinks.whatsapp}
+              onClick={() => trackEvent('whatsapp_click', { location: 'final_cta' })}
+            >
               <MessageCircle aria-hidden="true" size={17} />
               WhatsApp for Quote
             </a>
-            <a className="btn btn-ghost-dark" href={contactLinks.call}>
+            <a
+              className="btn btn-ghost-dark"
+              href={contactLinks.call}
+              onClick={() => trackEvent('phone_click')}
+            >
               <Phone aria-hidden="true" size={17} />
               Call Now
             </a>
